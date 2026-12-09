@@ -4,25 +4,328 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>MDH Studios — TopCoat: Paint Layer Puzzle</title>
+  <meta name="description" content="MDH Studios — Official home of TopCoat: Paint Layer Puzzle. Roll vibrant paint layers in the right order to recreate crisp artwork!" />
+  <link rel="icon" type="image/png" href="/topcoat/icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Outfit:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <style>
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #1B87F0, #0C4A6E); color: #fff; min-height: 100vh; display: grid; place-items: center; padding: 24px; }
-    .card { max-width: 520px; background: #fffdf5; color: #0f172a; border-radius: 24px; padding: 32px 28px; text-align: center; box-shadow: 0 20px 50px rgba(0,0,0,0.3); }
-    h1 { margin: 0 0 8px; font-size: 28px; color: #0c4a6e; }
-    p { margin: 0 0 20px; color: #475569; line-height: 1.6; }
-    .links { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
-    a { padding: 10px 18px; border-radius: 12px; background: #0284c7; color: #fff; text-decoration: none; font-weight: 600; font-size: 14px; }
-    .foot { margin-top: 22px; font-size: 13px; color: #64748b; }
-    .foot a { background: none; color: #0284c7; padding: 0; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: "Outfit", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: linear-gradient(180deg, #1b87f0 0%, #38aef8 38%, #88dcff 78%, #fef3c7 100%);
+      color: #0f172a;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    .font-game { font-family: "Fredoka", "Outfit", sans-serif; }
+
+    /* Top Nav */
+    header {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 700;
+      font-size: 18px;
+      text-shadow: 0 2px 6px rgba(12, 34, 72, 0.35);
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #fbbf24, #f43f5e);
+      border: 2px solid #fff;
+      display: grid;
+      place-items: center;
+      font-size: 15px;
+      font-weight: 800;
+      box-shadow: 0 4px 12px rgba(12, 34, 72, 0.25);
+    }
+    nav { display: flex; align-items: center; gap: 18px; flex-wrap: wrap; }
+    nav a {
+      color: rgba(255, 255, 255, 0.95);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 14px;
+      transition: opacity 0.2s;
+    }
+    nav a:hover { opacity: 0.78; }
+
+    /* Hero Card */
+    .hero-wrap {
+      max-width: 1040px;
+      margin: 12px auto 40px;
+      padding: 0 20px;
+    }
+    .hero {
+      background: linear-gradient(180deg, #fffdf6 0%, #fff6e0 100%);
+      border: 4px solid #b46927;
+      border-radius: 32px;
+      box-shadow: 0 24px 60px rgba(12, 34, 72, 0.35), 0 8px 0 #8a4c16;
+      padding: 44px 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      align-items: center;
+      gap: 36px;
+      position: relative;
+      overflow: hidden;
+    }
+    .eyebrow {
+      display: inline-block;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: #e0f2fe;
+      border: 1.5px solid #7dd3fc;
+      color: #0369a1;
+      font-weight: 700;
+      font-size: 12px;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+    .wordmark {
+      font-size: clamp(40px, 6vw, 58px);
+      line-height: 1;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      margin-bottom: 10px;
+      -webkit-text-stroke: 2px #0f172a;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 4px 0 rgba(15, 23, 42, 0.28));
+    }
+    .c1 { color: #fb7185; } .c2 { color: #fb923c; } .c3 { color: #facc15; }
+    .c4 { color: #4ade80; } .c5 { color: #38bdf8; } .c6 { color: #818cf8; } .c7 { color: #c084fc; }
+
+    .subtitle {
+      font-size: 20px;
+      font-weight: 700;
+      color: #0c4a6e;
+      margin-bottom: 14px;
+    }
+    .desc {
+      font-size: 16px;
+      line-height: 1.65;
+      color: #475569;
+      margin-bottom: 28px;
+      max-width: 520px;
+    }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; }
+    .btn-play {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 26px;
+      border-radius: 18px;
+      background: linear-gradient(180deg, #54f07a 0%, #22c55e 52%, #16a34a 100%);
+      border: 2.5px solid #14532d;
+      box-shadow: inset 0 3px 0 rgba(255,255,255,0.5), 0 5px 0 #14532d, 0 12px 24px rgba(20,83,45,0.32);
+      color: #fff;
+      text-decoration: none;
+      font-family: "Fredoka", sans-serif;
+      font-weight: 700;
+      font-size: 17px;
+      text-shadow: 0 2px 0 rgba(15,23,42,0.45);
+      transition: transform 0.12s;
+    }
+    .btn-play:hover { transform: translateY(-2px); }
+    .btn-play:active { transform: translateY(2px); }
+
+    .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      padding: 13px 20px;
+      border-radius: 16px;
+      background: #ffffff;
+      border: 2px solid #cbd5e1;
+      color: #0f172a;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .btn-secondary:hover { border-color: #0284c7; background: #f0f9ff; }
+
+    /* Hero Icon Showcase */
+    .icon-stage {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 14px;
+    }
+    .icon-frame {
+      width: 220px;
+      height: 220px;
+      border-radius: 48px;
+      padding: 8px;
+      background: linear-gradient(145deg, #fde047, #f59e0b, #fb7185);
+      box-shadow: 0 22px 44px rgba(12, 34, 72, 0.28);
+      animation: floaty 3.6s ease-in-out infinite;
+    }
+    .icon-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 40px;
+      display: block;
+      background: #1b87f0;
+    }
+    .pill-caption {
+      font-size: 13px;
+      font-weight: 700;
+      color: #92400e;
+      background: #fef3c7;
+      border: 1.5px solid #fcd34d;
+      padding: 5px 14px;
+      border-radius: 999px;
+    }
+    @keyframes floaty {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    /* Feature Grid */
+    .features {
+      max-width: 1040px;
+      margin: 0 auto 48px;
+      padding: 0 20px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+    .feature-card {
+      background: rgba(255, 253, 246, 0.94);
+      border: 2.5px solid rgba(180, 105, 39, 0.45);
+      border-radius: 22px;
+      padding: 24px 22px;
+      box-shadow: 0 12px 28px rgba(12, 34, 72, 0.14);
+    }
+    .feature-badge {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      font-size: 22px;
+      margin-bottom: 14px;
+    }
+    .b1 { background: #ffe4e6; } .b2 { background: #e0f2fe; } .b3 { background: #fef3c7; }
+    .feature-card h3 { font-family: "Fredoka", sans-serif; font-size: 19px; color: #0c4a6e; margin-bottom: 8px; }
+    .feature-card p { font-size: 14.5px; line-height: 1.6; color: #475569; }
+
+    /* Footer */
+    footer {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 24px 24px 44px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      color: #0f172a;
+      font-size: 14px;
+      font-weight: 500;
+    }
+    .foot-links { display: flex; gap: 20px; flex-wrap: wrap; }
+    .foot-links a { color: #0c4a6e; font-weight: 700; text-decoration: none; }
+    .foot-links a:hover { text-decoration: underline; }
+
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; text-align: center; padding: 32px 22px; }
+      .desc { margin-left: auto; margin-right: auto; }
+      .cta-row { justify-content: center; }
+      .icon-stage { order: -1; }
+      .icon-frame { width: 170px; height: 170px; border-radius: 38px; }
+      .icon-frame img { border-radius: 32px; }
+      .features { grid-template-columns: 1fr; }
+      footer { justify-content: center; text-align: center; }
+    }
   </style>
 </head>
 <body>
-  <main class="card">
-    <h1>MDH Studios</h1>
-    <p>Creators of <strong>TopCoat: Paint Layer Puzzle</strong> — a relaxing color-layering puzzle game for Android.</p>
-    <div class="links">
+  <header>
+    <a class="brand font-game" href="/">
+      <span class="brand-mark">M</span>
+      <span>MDH Studios</span>
+    </a>
+    <nav>
+      <a href="/topcoat/privacy-policy.html">Privacy Policy</a>
+      <a href="/topcoat/terms-of-service.html">Terms of Service</a>
+      <a href="mailto:md77haseeb77@gmail.com">Support</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero-wrap">
+      <div class="hero">
+        <div>
+          <span class="eyebrow">Now on Android · Google Play</span>
+          <h1 class="wordmark font-game">
+            <span class="c1">T</span><span class="c2">O</span><span class="c3">P</span><span class="c4">C</span><span class="c5">O</span><span class="c6">A</span><span class="c7">T</span>
+          </h1>
+          <div class="subtitle">Paint · Layer · Masterpiece!</div>
+          <p class="desc">
+            Roll glossy paint coats in the exact right order to recreate crisp artwork across handcrafted worlds. Easy to pick up, deeply satisfying to master, and packed with clever color-mixing twists.
+          </p>
+          <div class="cta-row">
+            <a
+              class="btn-play"
+              href="https://play.google.com/store/apps/details?id=com.mdhstudios.topcoat"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              ▶ Get it on Google Play
+            </a>
+            <a class="btn-secondary" href="mailto:md77haseeb77@gmail.com">Contact Studio</a>
+          </div>
+        </div>
+
+        <div class="icon-stage">
+          <div class="icon-frame">
+            <img src="/topcoat/icon.png" alt="TopCoat: Paint Layer Puzzle app icon" />
+          </div>
+          <span class="pill-caption">★ Endless Handcrafted Paint Puzzles</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" aria-label="Game highlights">
+      <article class="feature-card">
+        <div class="feature-badge b1">🎨</div>
+        <h3>Tactile Paint Layering</h3>
+        <p>Swipe and tap rollers from every edge — each new coat covers the last, turning simple colors into clever spatial logic.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-badge b2">✨</div>
+        <h3>Special Twists & Worlds</h3>
+        <p>Unlock vibrant 25-level chapters featuring translucent color-mixing glazes, mystery wrapped rollers, and Star Chests.</p>
+      </article>
+      <article class="feature-card">
+        <div class="feature-badge b3">🏆</div>
+        <h3>Daily Art & Smart Boosters</h3>
+        <p>Play fresh Daily Art challenges for 2× Coins, build clean 3-Star streaks, and use Undo, Hint, or Magic Coats anytime.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <div>&copy; 2026 <strong>MDH Studios</strong>. All rights reserved.</div>
+    <div class="foot-links">
       <a href="/topcoat/privacy-policy.html">Privacy Policy</a>
       <a href="/topcoat/terms-of-service.html">Terms of Service</a>
     </div>
-  </main>
+  </footer>
 </body>
 </html>
